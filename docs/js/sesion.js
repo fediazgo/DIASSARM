@@ -1,12 +1,21 @@
-// Guardia de sesión, cierre manual y cierre por inactividad
-(function () {
-  const INACTIVIDAD = 15 * 60 * 1000; // 15 minutos (para probar: 20 * 1000)
-  const AVISO = 60 * 1000;            // aviso 1 minuto antes (para probar: 5 * 1000)
+// docs/js/sesion.js
+import { auth, db } from './firebase-config.js';
+import { signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  function salir() {
+(function () {
+  const INACTIVIDAD = 15 * 60 * 1000; // 15 minutos
+  const AVISO = 60 * 1000;            // aviso 1 minuto antes
+
+  async function salir() {
     localStorage.removeItem('dissarm_token');
     localStorage.removeItem('dissarm_user');
     localStorage.removeItem('dissarm_login_time');
+    try {
+      await signOut(auth);
+    } catch (e) {
+      console.warn('No se pudo cerrar sesión en Firebase:', e);
+    }
     window.location.replace('login.html');
   }
 
@@ -15,7 +24,6 @@
     return;
   }
 
-  // Se usa la hora de la última actividad: así funciona aunque el equipo se suspenda
   let ultima = Date.now();
   let aviso = null;
 
@@ -40,7 +48,6 @@
     document.addEventListener(e, actividad, true));
   setInterval(revisar, 1000);
 
-  // Al volver con el botón Atrás se revisa de nuevo la sesión
   window.addEventListener('pageshow', () => {
     if (!localStorage.getItem('dissarm_token')) salir();
   });
@@ -52,22 +59,22 @@
       }));
   });
 
-  // Envío común a la API
+  // Envío común a Firestore
   window.enviar = async function (ruta, datos) {
-    const respuesta = await fetch('http://localhost:4000/api/' + ruta, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + localStorage.getItem('dissarm_token')
-      },
-      body: JSON.stringify(datos)
-    });
-    if (respuesta.status === 401) salir();
-    const resultado = await respuesta.json().catch(() => ({}));
-    if (!respuesta.ok) {
-      throw new Error(resultado.detalle || resultado.error || 'Error ' + respuesta.status);
+    try {
+      const usuario = JSON.parse(localStorage.getItem('dissarm_user') || '{}');
+      const coleccion = ruta.replace(/\//g, '_'); // evita problemas si la ruta tiene /
+      const docRef = await addDoc(collection(db, coleccion), {
+        ...datos,
+        userId: usuario.uid || null,
+        userEmail: usuario.email || null,
+        timestamp: Date.now()
+      });
+      return { mensaje: 'Guardado correctamente.', id: docRef.id };
+    } catch (error) {
+      console.error('Error Firestore:', error);
+      throw new Error('Error al guardar en la base de datos.');
     }
-    return resultado;
   };
 
   window.conectarFormulario = function (id, ruta, preparar) {
@@ -82,12 +89,16 @@
       mostrar('', '');
       boton.disabled = true;
       try {
-        const resultado = await window.enviar(ruta, preparar(new FormData(form)));
+        const formData = new FormData(form);
+        let datos = {};
+        formData.forEach((v, k) => { datos[k] = v; });
+        if (typeof preparar === 'function') datos = preparar(datos);
+        const resultado = await window.enviar(ruta, datos);
         form.reset();
         mostrar(resultado.mensaje || 'Guardado correctamente.', 'exito');
       } catch (error) {
         mostrar(error instanceof TypeError
-          ? 'Sin conexión. ¿Está encendido el servidor Node.js?'
+          ? 'Sin conexión. Revise su internet.'
           : error.message, 'error');
       } finally {
         boton.disabled = false;
