@@ -1,0 +1,41 @@
+:root {
+  --primario: #006194;
+  --fondo: #f8f9ff;
+  --texto: #0b1c30;
+  --borde: #bfc7d2;
+  --error: #ba1a1a;
+  --exito: #006947;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+.barra { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: center; justify-content: space-between; padding: 12px 24px; background: #fff;
+  border-bottom: 1px solid var(--borde); }
+.marca { color: var(--primario); font-size: 1.25rem; }
+.marca small { display: block; font-size: .7rem; color: #495f82; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+nav a { color: var(--texto); text-decoration: none; }
+nav a.activo { color: var(--primario); border-bottom: 2px solid var(--primario); }
+
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+h1 { font-size: 1.6rem; }
+h2 { margin-top: 0; font-size: 1.15rem; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 8px; }
+input:not([type="checkbox"]), select, textarea { display: block; width: 100%; margin-top: 4px; padding: 9px 12px;
+  font: inherit; font-weight: 400; border: 1px solid var(--borde); border-radius: 8px; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primario); }
+fieldset { border: 1px solid var(--borde); border-radius: 8px; margin: 12px 0; }
+.opcion { display: inline-flex; gap: 6px; align-items: center; margin-right: 18px; font-weight: 400; }
+
+.acciones { display: flex; justify-content: flex-end; gap: 12px; }
+.boton { padding: 9px 18px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+.boton.principal { background: var(--primario); border-color: var(--primario); color: #fff; }
+.boton:disabled { opacity: .6; cursor: wait; }
+
+#mensaje.error { color: var(--error); }
+#mensaje.exito { color: var(--exito); }
+#aviso-inactividad { position: fixed; top: 20px; right: 20px; z-index: 100; max-width: 320px; padding: 16px;
+  background: var(--error); color: #fff; border-radius: 8px; font-weight: 700; cursor: pointer; }
