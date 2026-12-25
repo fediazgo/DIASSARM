@@ -6,8 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DISSARM • Alta de integrante familiar</title>
   <link rel="stylesheet" href="css/estilos.css">
-  <!-- Va en el head para bloquear el acceso antes de mostrar la página -->
-  <script src="js/sesion.js"></script>
+  <!-- Guardia rápida: si no hay sesión, redirige al login antes de dibujar -->
+  <script>
+    if (!localStorage.getItem('dissarm_token')) {
+      window.location.replace('login.html');
+    }
+  </script>
 </head>
 <body>
   <header class="barra">
