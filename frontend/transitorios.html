@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DISSARM • Cuidados transitorios</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/sesion.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <strong class="marca">DISSARM <small>Gestión médica familiar</small></strong>
+    <nav>
+      <a href="index.html">Alta familiar</a>
+      <a class="activo" href="transitorios.html">Cuidados transitorios</a>
+      <button type="button" class="boton" data-cerrar-sesion>Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Cuidados transitorios</h1>
+    <form id="formulario-transitorio" class="tarjeta">
+      <div class="rejilla">
+        <label>Documento del integrante *<input name="numeroDocumento" required></label>
+        <label>Tipo de evento *
+          <select name="tipoEvento" required>
+            <option value="">Seleccione…</option>
+            <option value="post-op">Reposo posoperatorio</option>
+            <option value="cast">Inmovilización (férula, yeso o vendaje)</option>
+            <option value="antibiotic">Tratamiento antibiótico</option>
+            <option value="isolation">Aislamiento o convalecencia</option>
+            <option value="travel">Estadía temporal en otra ciudad</option>
+            <option value="caregiver">Cuidador temporal asignado</option>
+          </select>
+        </label>
+        <label>Fecha de inicio *<input name="fechaInicio" type="date" required></label>
+        <label>Fecha estimada de fin *<input name="fechaFin" type="date" required></label>
+        <label>Cuidador a cargo<input name="cuidador"></label>
+        <label>Teléfono del cuidador<input name="telefonoCuidador" type="tel"></label>
+        <label>Ubicación o ciudad de estadía<input name="ubicacion"></label>
+      </div>
+      <label>Indicaciones médicas<textarea name="indicaciones" rows="4"></textarea></label>
+      <p id="mensaje" role="status"></p>
+      <div class="acciones">
+        <button type="reset" class="boton">Limpiar</button>
+        <button type="submit" class="boton principal">Guardar</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/transitorios.js"></script>
+</body>
+</html>

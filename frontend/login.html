@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="h-full" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>DISSARM Portal Médico Familiar | Acceso Seguro</title>
+    
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/login.css"/>
+</head>
+<body class="h-full bg-background text-on-surface antialiased flex flex-col font-body-md text-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+    <!-- Barra Superior -->
+    <header class="w-full bg-surface-container-lowest border-b border-outline-variant/40 px-6 py-2.5 flex items-center justify-between text-xs text-on-surface-variant z-20">
+        <span class="flex items-center gap-1.5 font-label-md text-label-sm text-primary font-semibold">
+            <span class="material-symbols-outlined text-[16px]">health_and_safety</span> DISSARM • Gestión médica familiar
+        </span>
+        <div class="flex items-center gap-4 font-label-md text-label-sm">
+            <a class="text-primary hover:underline flex items-center gap-1" href="#soporte">
+                <span class="material-symbols-outlined text-[15px]">contact_support</span>
+                Centro de Ayuda
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal (Dos Columnas) -->
+    <main class="flex-1 flex flex-col lg:flex-row w-full min-h-[calc(100vh-45px)]">
+        
+        <!-- COLUMNA IZQUIERDA (Branding) -->
+        <section class="lg:w-5/12 xl:w-1/2 bg-gradient-to-br from-surface-container-low via-surface-container to-surface-container-high p-8 lg:p-12 xl:p-16 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-outline-variant/50">
+            <div class="absolute -top-32 -left-32 w-96 h-96 bg-primary-fixed-dim/60 rounded-full blur-3xl luz pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-80 h-80 bg-primary-container/30 rounded-full blur-2xl luz pointer-events-none"></div>
+            
+            <div class="relative z-10">
+                <!-- Logo Grande -->
+                <!-- Logo Grande Centrado -->
+                  <div class="w-full flex justify-center mb-8">
+                  <img alt="DISSARM Logo" class="w-64 md:w-80 lg:w-[22rem] h-auto object-contain drop-shadow-2xl transition-transform duration-300 hover:scale-105" src="img/logo-dissarm.png" onerror="this.outerHTML='<p class=&quot;text-4xl font-extrabold tracking-widest text-primary&quot;>DISSARM</p>'"/>
+                  </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm border border-outline-variant/60 text-primary text-label-sm font-label-md mb-4 shadow-sm">
+                    <span class="material-symbols-outlined text-[16px]">shield</span>
+                    Plataforma de Expedientes Clínicos y Gestión Multi-Familiar
+                </div>
+                <h1 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight mb-4">
+                    La salud integral de su familia, sincronizada en un solo entorno confiable.
+                </h1>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-lg leading-relaxed">
+                    Diseñada para hogares multigeneracionales, tutores familiares y red de médicos tratantes.
+                </p>
+            </div>
+
+            <div class="my-8 space-y-4 relative z-10">
+                <div class="bg-surface-container-lowest/90 backdrop-blur-md rounded-xl p-5 border border-outline-variant/60 shadow-[0_4px_20px_rgba(11,37,69,0.05)]">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]">family_restroom</span>
+                            </div>
+                            <div>
+                                <h4 class="font-headline-md text-sm font-semibold text-on-surface">Su núcleo familiar</h4>
+                                <p class="font-body-sm text-xs text-on-surface-variant">Adultos, niños y adultos mayores</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-primary-fixed/40 text-primary text-xs font-semibold border border-primary/20 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> En familia
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3 pt-2 border-t border-outline-variant/30">
+                        <div class="relative group">
+                            <div class="w-10 h-10 rounded-full ring-2 ring-primary ring-offset-2 overflow-hidden bg-surface-container">
+                                <span class="material-symbols-outlined w-full h-full !flex items-center justify-center text-primary">elderly</span>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <div class="w-10 h-10 rounded-full ring-2 ring-primary ring-offset-2 overflow-hidden bg-surface-container">
+                                <span class="material-symbols-outlined w-full h-full !flex items-center justify-center text-primary">face</span>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <div class="w-10 h-10 rounded-full ring-2 ring-primary ring-offset-2 overflow-hidden bg-surface-container">
+                                <span class="material-symbols-outlined w-full h-full !flex items-center justify-center text-primary">child_care</span>
+                            </div>
+                        </div>
+                        <div class="ml-2 pl-3 border-l border-outline-variant/40 text-xs text-on-surface-variant font-label-md">
+                            <span class="font-semibold text-primary block">Expediente unificado:</span>
+                            <span>Citas, alergias y medicamentos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-surface-container-lowest/80 p-3 rounded-lg border border-outline-variant/50 flex items-start gap-2.5">
+                        <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">lock</span>
+                        <div>
+                            <span class="font-semibold text-on-surface block">Información organizada</span>
+                            <span class="text-on-surface-variant">Historial clínico y recetas en un lugar.</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest/80 p-3 rounded-lg border border-outline-variant/50 flex items-start gap-2.5">
+                        <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">security</span>
+                        <div>
+                            <span class="font-semibold text-on-surface block">Acceso con cuenta</span>
+                            <span class="text-on-surface-variant">Ingreso con correo y contraseña.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 text-xs text-on-surface-variant/80 flex items-center justify-between border-t border-outline-variant/30 pt-4">
+                <span>© 2026 DISSARM • Gestión Médica Familiar</span>
+                <span class="font-medium text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">public</span> Español</span>
+            </div>
+        </section>
+
+        <!-- COLUMNA DERECHA (Formulario) -->
+        <section class="lg:w-7/12 xl:w-1/2 bg-surface-container-lowest p-6 sm:p-10 lg:p-14 xl:p-16 flex flex-col justify-center items-center relative">
+            <div class="w-full max-w-md mx-auto space-y-6">
+                
+                <!-- Logo para Celular -->
+                <div class="lg:hidden flex items-center justify-center pb-2">
+                    <img alt="DISSARM Logo" class="h-20 w-auto object-contain drop-shadow-md" src="img/logo-dissarm.png" onerror="this.outerHTML='<p class=&quot;text-4xl font-extrabold tracking-widest text-primary&quot;>DISSARM</p>'"/>
+                </div>
+
+                <div class="text-left space-y-1">
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary font-label-md">
+                        <span class="material-symbols-outlined text-[16px]">verified</span>
+                        Ingreso Autorizado
+                    </div>
+                    <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+                        Acceso Seguro al Portal
+                    </h2>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Ingrese sus credenciales de tutor legal o administrador familiar para gestionar el historial clínico.
+                    </p>
+                </div>
+
+                <div aria-label="Tipo de Cuenta" class="bg-surface-container-low p-1 rounded-xl flex items-center border border-outline-variant/40" role="tablist">
+                    <button class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold font-label-md flex items-center justify-center gap-1.5 transition-all bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/30" id="btnRoleTutor" type="button">
+                        <span class="material-symbols-outlined text-[16px]">supervisor_account</span>
+                        Tutor / Familia
+                    </button>
+                    <button class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold font-label-md flex items-center justify-center gap-1.5 transition-all text-on-surface-variant hover:text-on-surface" id="btnRoleMedico" type="button">
+                        <span class="material-symbols-outlined text-[16px]">stethoscope</span>
+                        Médico Especialista
+                    </button>
+                </div>
+
+                <form class="space-y-4" id="famSaludLoginForm" >
+                    <div>
+                        <label class="block font-label-md text-label-md font-semibold text-on-surface mb-1.5" for="userEmail">Correo Electrónico</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline"><span class="material-symbols-outlined text-[20px]">alternate_email</span></div>
+                            <input class="block w-full pl-10 pr-4 py-2.5 bg-surface border border-outline-variant rounded-lg text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 transition duration-150" id="userEmail" name="email" placeholder="ejemplo@correo.com" required="" type="email"/>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block font-label-md text-label-md font-semibold text-on-surface" for="userPassword">Contraseña de Seguridad</label>
+                            <a class="text-xs font-semibold text-primary hover:text-primary-container transition-colors hover:underline" href="#recuperar">¿Olvidó su contraseña?</a>
+                        </div>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline"><span class="material-symbols-outlined text-[20px]">lock</span></div>
+                            <input class="block w-full pl-10 pr-11 py-2.5 bg-surface border border-outline-variant rounded-lg text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 transition duration-150 font-mono" id="userPassword" name="password" placeholder="Ingrese su contraseña" required="" type="password"/>
+                            <button class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-outline hover:text-on-surface transition-colors" id="togglePassBtn" title="Mostrar contraseña" type="button">
+                                <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/60 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-md text-label-sm font-semibold text-on-surface flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary">robot</span> Verificación de seguridad</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex-1 bg-surface-container-lowest rounded-lg border border-outline-variant/70 p-2 flex items-center justify-between shadow-inner">
+                                <span class="captcha-code font-bold text-lg text-on-surface px-3 py-0.5 rounded tracking-widest" id="captchaCode"></span>
+                                <button class="p-1.5 text-primary hover:bg-surface-container-high rounded transition-colors" id="btnCaptcha" title="Generar nuevo código" type="button"><span class="material-symbols-outlined text-[18px]">refresh</span></button>
+                            </div>
+                            <div class="w-36">
+                                <input class="uppercase text-center font-mono font-bold tracking-widest w-full py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="captchaInput" maxlength="5" placeholder="Código" required="" type="text"/>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-on-surface-variant italic" id="captchaMsg">Escriba los 5 caracteres mostrados en la casilla de verificación.</p>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input class="w-4 h-4 text-primary bg-surface border-outline-variant rounded focus:ring-primary focus:ring-offset-0 focus:ring-2" id="rememberDevice" name="rememberDevice" type="checkbox"/>
+                        </div>
+                        <div class="ml-2.5 text-xs leading-5">
+                            <label class="font-label-md text-on-surface font-medium cursor-pointer" for="rememberDevice">Recordar mi correo en este equipo</label>
+                            <p class="text-on-surface-variant text-[11px]">No active esta opción en ordenadores públicos o compartidos.</p>
+                        </div>
+                    </div>
+
+                    <p class="text-sm font-semibold text-error" id="mensaje" role="status"></p>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-md hover:shadow-lg transition-all duration-150 active:scale-[0.99] focus:outline-none focus:ring-4 focus:ring-primary/30" id="btnSubmit" type="submit">
+                        <span class="material-symbols-outlined text-[20px]">login</span>
+                        <span>Ingresar al Portal</span>
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </button>
+                </form>
+                
+                <div class="pt-2 border-t border-outline-variant/40 flex items-center justify-between text-xs">
+                    <a class="text-error font-semibold flex items-center gap-1 hover:underline" href="#emergencia"><span class="material-symbols-outlined text-[16px]">emergency</span> Acceso Prioritario</a>
+                    <span class="text-outline-variant">|</span>
+                    <a class="text-primary font-medium hover:underline" href="#registro">Nueva Familia</a>
+                </div>
+                
+                            </div>
+        </section>
+    </main>
+
+    
+<dialog id="recuperar" class="w-[92%] max-w-md rounded-xl p-6 text-on-surface shadow-2xl backdrop:bg-inverse-surface/60">
+    <div class="flex items-center justify-between gap-4 mb-3">
+        <h3 class="text-xl font-bold text-primary">Recuperar contraseña</h3>
+        <button type="button" data-cerrar class="text-2xl leading-none" aria-label="Cerrar">×</button>
+    </div>
+    <p class="text-sm mb-3 text-on-surface-variant">Escriba el correo de su cuenta.</p>
+    <form data-ruta="recuperar">
+        <label class="block text-sm font-semibold">Correo electrónico<input name="email" type="email" required  class="block w-full mt-1 mb-3 px-3 py-2 rounded-lg border border-outline-variant text-sm font-normal focus:border-primary focus:ring-primary"></label>
+        <p class="text-sm font-semibold mb-2" role="status"></p>
+        <button class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-bold">Enviar instrucciones</button>
+    </form>
+</dialog>
+<dialog id="registro" class="w-[92%] max-w-md rounded-xl p-6 text-on-surface shadow-2xl backdrop:bg-inverse-surface/60">
+    <div class="flex items-center justify-between gap-4 mb-3">
+        <h3 class="text-xl font-bold text-primary">Nueva Familia</h3>
+        <button type="button" data-cerrar class="text-2xl leading-none" aria-label="Cerrar">×</button>
+    </div>
+    <p class="text-sm mb-3 text-on-surface-variant">Registre la familia y su administrador.</p>
+    <form data-ruta="registro">
+        <label class="block text-sm font-semibold">Nombre de la familia<input name="familia" type="text" required  class="block w-full mt-1 mb-3 px-3 py-2 rounded-lg border border-outline-variant text-sm font-normal focus:border-primary focus:ring-primary"></label><label class="block text-sm font-semibold">Nombre del administrador<input name="nombre" type="text" required  class="block w-full mt-1 mb-3 px-3 py-2 rounded-lg border border-outline-variant text-sm font-normal focus:border-primary focus:ring-primary"></label><label class="block text-sm font-semibold">Correo electrónico<input name="email" type="email" required  class="block w-full mt-1 mb-3 px-3 py-2 rounded-lg border border-outline-variant text-sm font-normal focus:border-primary focus:ring-primary"></label><label class="block text-sm font-semibold">Contraseña (mínimo 8 caracteres)<input name="password" type="password" required minlength="8" class="block w-full mt-1 mb-3 px-3 py-2 rounded-lg border border-outline-variant text-sm font-normal focus:border-primary focus:ring-primary"></label>
+        <p class="text-sm font-semibold mb-2" role="status"></p>
+        <button class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-bold">Crear cuenta</button>
+    </form>
+</dialog>
+<dialog id="soporte" class="w-[92%] max-w-md rounded-xl p-6 text-on-surface shadow-2xl backdrop:bg-inverse-surface/60">
+    <div class="flex items-center justify-between gap-4 mb-3">
+        <h3 class="text-xl font-bold text-primary">Centro de Ayuda</h3>
+        <button type="button" data-cerrar class="text-2xl leading-none" aria-label="Cerrar">×</button>
+    </div>
+    <details class="border-b border-outline-variant/50 py-2"><summary class="cursor-pointer font-semibold text-sm">No puedo ingresar</summary><p class="text-sm mt-1 text-on-surface-variant">Revise el correo, la contraseña y el código de verificación.</p></details><details class="border-b border-outline-variant/50 py-2"><summary class="cursor-pointer font-semibold text-sm">Aparece «Sin conexión»</summary><p class="text-sm mt-1 text-on-surface-variant">El servidor de DISSARM debe estar encendido.</p></details><details class="border-b border-outline-variant/50 py-2"><summary class="cursor-pointer font-semibold text-sm">Olvidé mi contraseña</summary><p class="text-sm mt-1 text-on-surface-variant">Use el enlace «¿Olvidó su contraseña?».</p></details><details class="border-b border-outline-variant/50 py-2"><summary class="cursor-pointer font-semibold text-sm">Se cerró mi sesión</summary><p class="text-sm mt-1 text-on-surface-variant">Se cierra sola tras 15 minutos sin actividad.</p></details>
+</dialog>
+<dialog id="emergencia" class="w-[92%] max-w-md rounded-xl p-6 text-on-surface shadow-2xl backdrop:bg-inverse-surface/60">
+    <div class="flex items-center justify-between gap-4 mb-3">
+        <h3 class="text-xl font-bold text-primary">Acceso Prioritario</h3>
+        <button type="button" data-cerrar class="text-2xl leading-none" aria-label="Cerrar">×</button>
+    </div>
+    <p class="text-sm mb-3">Si hay una emergencia, llame de inmediato:</p><a href="tel:123" class="flex justify-between p-3 mb-2 rounded-lg bg-surface-container-low font-semibold"><span>Línea de emergencias</span><span class="text-primary">123</span></a><a href="tel:132" class="flex justify-between p-3 mb-2 rounded-lg bg-surface-container-low font-semibold"><span>Cruz Roja</span><span class="text-primary">132</span></a><a href="tel:119" class="flex justify-between p-3 mb-2 rounded-lg bg-surface-container-low font-semibold"><span>Bomberos</span><span class="text-primary">119</span></a><p class="text-xs text-on-surface-variant">Por privacidad, los datos médicos solo se ven después de ingresar.</p>
+</dialog>
+<script src="js/login.js"></script>
+<script src="js/enlaces.js"></script>
+</body>
+</html>

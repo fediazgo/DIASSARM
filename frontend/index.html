@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DISSARM • Alta de integrante familiar</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Va en el head para bloquear el acceso antes de mostrar la página -->
+  <script src="js/sesion.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <strong class="marca">DISSARM <small>Gestión médica familiar</small></strong>
+    <nav>
+      <a class="activo" href="index.html">Alta familiar</a>
+      <a href="transitorios.html">Cuidados transitorios</a>
+      <button type="button" class="boton" data-cerrar-sesion>Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Registro y alta de integrante familiar</h1>
+
+    <form id="formulario-integrante">
+      <section class="tarjeta">
+        <h2>Núcleo familiar de destino</h2>
+        <label>Familia
+          <select name="nucleoFamiliar">
+            <option value="diaz-sarmiento">Familia Diaz Sarmiento (Principal)</option>
+            <option value="sarmiento-zapata">Familia Sarmiento Zapata</option>
+            <option value="salamanca">Familia Salamanca</option>
+            <option value="moreno-sarmiento">Familia Moreno Sarmiento</option>
+            <option value="extendida">Familia Extendida</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="tarjeta">
+        <h2>1. Datos personales</h2>
+        <div class="rejilla">
+          <label>Nombres *<input name="nombres" required></label>
+          <label>Apellidos *<input name="apellidos" required></label>
+          <label>Tipo de documento *
+            <select name="tipoDocumento" required>
+              <option value="">Seleccione…</option>
+              <option value="CC">Cédula de ciudadanía</option>
+              <option value="TI">Tarjeta de identidad</option>
+              <option value="RC">Registro civil</option>
+              <option value="PAS">Pasaporte</option>
+            </select>
+          </label>
+          <label>Número de documento *<input name="numeroDocumento" required></label>
+          <label>Fecha de nacimiento *<input name="fechaNacimiento" type="date" required></label>
+          <label>Sexo biológico *
+            <select name="sexoBiologico" required>
+              <option value="">Seleccione…</option>
+              <option>Femenino</option>
+              <option>Masculino</option>
+              <option>Intersexual</option>
+            </select>
+          </label>
+          <label>Teléfono / WhatsApp<input name="telefono" type="tel"></label>
+          <label>Correo electrónico<input name="email" type="email"></label>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h2>2. Parentesco y permisos</h2>
+        <div class="rejilla">
+          <label>Rol en la familia *
+            <select name="rolFamiliar" required>
+              <option value="">Seleccione…</option>
+              <option>Padre / Madre</option>
+              <option>Hijo / Hija</option>
+              <option>Abuelo / Abuela</option>
+              <option>Tutor / Representante Legal</option>
+              <option value="Dependiente Pediátrico (< 12 años)">Dependiente pediátrico (menor de 12 años)</option>
+              <option value="Adulto Mayor a Cargo (> 65 años)">Adulto mayor a cargo (más de 65 años)</option>
+              <option>Familiar Cuidador</option>
+            </select>
+          </label>
+          <label>Permisos en DISSARM *
+            <select name="permisosDissarm" required>
+              <option value="LECTURA">Solo lectura</option>
+              <option value="TOTAL">Consultar y editar su propio expediente</option>
+              <option value="TUTELADO">Expediente tutelado</option>
+              <option value="SIN_ACCESO">Sin acceso digital</option>
+            </select>
+          </label>
+          <label>Póliza o EPS<input name="polizaEps"></label>
+        </div>
+        <label class="opcion"><input type="checkbox" name="tutorAutomatico"> Asignar a Fernando Diaz Gonzalez como tutor de respaldo</label>
+      </section>
+
+      <section class="tarjeta">
+        <h2>3. Salud y antecedentes</h2>
+        <div class="rejilla">
+          <label>Grupo sanguíneo y Rh
+            <select name="grupoSanguineo">
+              <option value="">No se conoce</option>
+              <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </label>
+          <label>Médico de cabecera<input name="medicoCabecera"></label>
+          <label>Clínica o centro médico base<input name="centroBase"></label>
+        </div>
+        <fieldset>
+          <legend>Alergias críticas</legend>
+          <label class="opcion"><input type="checkbox" name="alergias" value="Penicilina / Betalactámicos"> Penicilina / Betalactámicos</label>
+          <label class="opcion"><input type="checkbox" name="alergias" value="AINEs"> AINEs (ibuprofeno, aspirina)</label>
+          <label class="opcion"><input type="checkbox" name="alergias" value="Látex"> Látex</label>
+          <label>Otras alergias<input name="otrasAlergias"></label>
+        </fieldset>
+        <label>Diagnósticos o condiciones crónicas<textarea name="diagnosticos" rows="2"></textarea></label>
+        <label>Medicamentos, dosis y frecuencia<textarea name="medicamentos" rows="2"></textarea></label>
+      </section>
+
+      <section class="tarjeta">
+        <h2>4. Bienestar preventivo</h2>
+        <fieldset>
+          <legend>Temas de interés</legend>
+          <label class="opcion"><input type="checkbox" name="intereses" value="Deporte"> Deporte</label>
+          <label class="opcion"><input type="checkbox" name="intereses" value="Salud mental"> Salud mental</label>
+          <label class="opcion"><input type="checkbox" name="intereses" value="Nutrición"> Nutrición</label>
+          <label class="opcion"><input type="checkbox" name="intereses" value="Vacunación"> Vacunación</label>
+          <label class="opcion"><input type="checkbox" name="intereses" value="Ocular y dental"> Salud ocular y dental</label>
+          <label class="opcion"><input type="checkbox" name="intereses" value="Geriatría"> Geriatría</label>
+          <label class="opcion"><input type="checkbox" name="intereses" value="Pediatría"> Pediatría</label>
+          <label class="opcion"><input type="checkbox" name="intereses" value="Cardiovascular"> Salud cardiovascular</label>
+        </fieldset>
+        <label>Meta de salud trimestral<input name="metaSalud"></label>
+      </section>
+
+      <section class="tarjeta">
+        <label class="opcion"><input type="checkbox" name="consentimiento" required> Cuento con la autorización del integrante (o de su representante) para registrar sus datos de salud *</label>
+        <p id="mensaje" role="status"></p>
+        <div class="acciones">
+          <button type="reset" class="boton">Limpiar</button>
+          <button type="submit" class="boton principal">Registrar integrante</button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <script src="js/formulario.js"></script>
+</body>
+</html>
