@@ -162,3 +162,4 @@ node_modules/
 *.sql
 *.zip
 respaldo/
+!backend/prisma/migrations/**/*.sql

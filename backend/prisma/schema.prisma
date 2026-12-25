@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Familia {
+  id        Int       @id @default(autoincrement())
+  nombre    String    @unique
+  miembros  Miembro[]
+  createdAt DateTime  @default(now())
+}
+
+model Miembro {
+  id                Int      @id @default(autoincrement())
+  familiaId         Int
+  familia           Familia  @relation(fields: [familiaId], references: [id])
+
+  nombres           String
+  apellidos         String
+  tipoDocumento     String
+  numeroDocumento   String   @unique
+  fechaNacimiento   DateTime
+  sexoBiologico     String
+  telefono          String?
+  email             String?
+  rolFamiliar       String
+  permisosDissarm   String
+  grupoSanguineo    String?
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Usuario {
+  id              Int      @id @default(autoincrement())
+  email           String   @unique
+  passwordHash    String
+  nombre          String
+  rol             String
+  activo          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+}
