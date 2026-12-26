@@ -41,7 +41,7 @@ if (correoGuardado) {
 
 // Credenciales dummy permitidas
 const DUMMY_USER = 'prueba@demo.com';
-const DUMMY_PASS = 'Prueba123!';  // cámbiala por la que quieras
+const DUMMY_PASS = '70760821';  // cámbiala por la que quieras
 
 $('famSaludLoginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
